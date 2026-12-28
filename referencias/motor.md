@@ -73,16 +73,5 @@ Peças do kit que resolvem quase tudo: `letras` (palavra em letras soltas), `pal
 
 Versões testadas: three 0.170.0, esbuild 0.28.1. Depois de mexer no motor, rode `python scripts/autoteste.py` (na pasta da skill).
 
-## Índice de técnicas nas peças antigas
-Só se as pastas existirem neste computador. É código específico: copie a técnica, adapte e troque o visual.
-| Técnica | Onde |
-|---|---|
-| letra líquida (tinta, ouro) com campo de distância | `conteudo/2026-12-27-a-meu-favor/motor/src/x_a.js`, `c03.js`, `c04.js` |
-| corrente de elos por curva, pingente com relevo por mapa de altura | mesma pasta, `nucleo.js`, `scripts/relevos.py` |
-| pó, névoa e letra que se condensa | mesma pasta, `x_d.js`, `c14.js` |
-| cetim que ondula e rasga, letra em relevo no tecido | `conteudo/2026-12-28-rainha-da-finesse/motor/src/c03.js`, `c09.js`, `x_a.js`, `x_c.js` |
-| fumaça que escreve, contador rolando, chuva com reflexo trocado | mesma pasta, `c12.js`, `c10.js`, `c16.js` |
-| objeto 3D gerado e separado em peças no Blender | mesma pasta, `scripts/pecas.py`, `monta.py` |
-| serra percorrida, retrovisor, letreiro de acrílico, looping, constelação, regolito | `conteudo/2026-12-28-04am/motor/src/x_a.js` a `x_d.js` |
-| painel de instrumentos desenhado em código (Python) | `conteudo/2026-10-20-noite-perfeita/scripts/painel.py` |
-| letra digitada em telas reais, mergulho no ponto (fframes) | `conteudo/2026-10-18-freestyle-de-luxo/` |
+## Técnicas de peças antigas
+Procure na memória da pessoa um índice de técnicas (pastas de peças já feitas neste computador). Achou: abra e copie a técnica, trocando o visual. Terminou uma peça com efeito novo: anote lá onde ele está (`python scripts/memoria.py anota`).
