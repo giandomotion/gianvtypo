@@ -33,4 +33,4 @@ Regra que sai da tabela: **antes de escrever o roteiro, preencha uma linha dessa
 - 1 a 2 palavras-chave por frase cantada. O resto é apoio.
 
 ## Onde está o código e o roteiro de cada uma
-Se a pasta existir neste computador (`conteudo/<data>-<nome>/`), vale abrir para copiar a TÉCNICA de um efeito, nunca o dispositivo: ver o índice no fim de `motor.md`. A skill não depende dessas pastas.
+Se a pessoa tiver as pastas destas peças (a memória dela diz onde), vale abrir para copiar a TÉCNICA de um efeito, nunca o dispositivo. A skill não depende dessas pastas.
