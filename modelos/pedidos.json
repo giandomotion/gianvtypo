@@ -1,0 +1,10 @@
+{
+ "domino": ["a single wooden domino tile knocking the next one, short dry tick, close", 0.2, "fit/tick/domino"],
+ "bloco": ["a heavy wooden block tipping onto another block, short dry knock, single, close", 0.4, "knock/wood"],
+ "pancada": ["deep heavy cinematic impact, short dark boom, single, close, no music", 2.0, "impact/punch"],
+ "laje": ["a massive stone slab falling flat on the ground, deep heavy thud with dust, single", 3.0, "impact/deep"],
+ "sobe": ["a large airy whoosh rising and passing overhead, single, no music", 1.4, "whoosh_big/swell"],
+ "mergulho": ["a fast heavy air whoosh diving past very close, single", 0.9, "whoosh_fast/heavy"],
+ "volta": ["a wide slow air whoosh circling around the listener, single", 1.6, "whoosh_big/cape"],
+ "reverso": ["reversed dark swell rising into a hit, airy, single, no melody", 1.2, "reverse_swell/dark"]
+}

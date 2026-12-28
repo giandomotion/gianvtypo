@@ -1,0 +1,15 @@
+import {THREE,prepara} from './nucleo.js'; import {palco} from './palco.js'; import {CENAS,PASSAGENS,IMPACTOS,REFORCO,DUR} from './tempo.js';
+const vezes=t=>Math.max(1,...REFORCO.filter(([a,b])=>t>a&&t<b).map(r=>r[2]),PASSAGENS.some(p=>Math.abs(t-p.t)<p.dur/2+.04)||IMPACTOS.some(g=>g.n>1&&t>g.t-.04&&t<g.t+.2)?2:1);   // rastro sem pente
+const manda=(u,b)=>fetch(u,{method:'POST',body:b}),log=m=>manda('/log',String(m)),fim=m=>manda('/fim',m); window.onerror=(m,s,l,c,e)=>fim('ERRO '+m+'\n'+(e?.stack||''));window.onunhandledrejection=e=>fim('ERRO '+(e.reason?.stack||e.reason));
+const oe=console.error;console.error=(...a)=>{log('console: '+a.join(' ').slice(0,1500));oe(...a)};
+const P=new URLSearchParams(location.search),esc=+P.get('esc'),W=Math.round(1080*esc/2)*2,H=Math.round(1920*esc/2)*2,sub=+P.get('sub'),FPS=30;
+const cv=document.createElement('canvas');const R=new THREE.WebGLRenderer({canvas:cv,antialias:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});R.setSize(W,H,false);R.autoClear=false;R.toneMapping=THREE.NoToneMapping;R.outputColorSpace=THREE.LinearSRGBColorSpace;R.shadowMap.enabled=true;R.shadowMap.type=THREE.VSMShadowMap;R.localClippingEnabled=true;
+{const g=R.getContext(),x=g.getExtension('WEBGL_debug_renderer_info');const n=x?g.getParameter(x.UNMASKED_RENDERER_WEBGL):'?';await log('placa: '+n);if(/swiftshader|llvmpipe|software|basic render/i.test(n))await log('AVISO: o Chrome esta desenhando na CPU. Confira o driver da placa de video antes de seguir.')}
+globalThis.QA=P.get('qa')==='1';globalThis.RECUO=+(P.get('rec')||1);await prepara(R); const pal=palco(R,W,H,CENAS,PASSAGENS);
+await manda('/arq?n=tempos.json',JSON.stringify({DUR,PASSAGENS,IMPACTOS,REFORCO}));
+if(P.get('modo')==='stills'){for(const s of P.get('ts').split(',')){const t=+s;pal.quadro(t,1/FPS,sub);const b=await new Promise(r=>cv.toBlob(r,'image/png'));await manda('/arq?n=q'+t.toFixed(3).padStart(6,'0')+'.png',b)}await fim('stills ok')}
+else{const a=Math.round(+P.get('ini')*FPS),b=Math.round(+P.get('fim')*FPS),nome=P.get('nome')+'.h264';let fila=Promise.resolve(),err;const enc=new VideoEncoder({output:c=>{const d=new Uint8Array(c.byteLength);c.copyTo(d);fila=fila.then(()=>manda('/arq?ap=1&n='+nome,d))},error:e=>err=e});
+ const cfg={codec:esc>=.9?'avc1.640034':'avc1.64002a',width:W,height:H,framerate:FPS,bitrate:esc>=.9?110e6:9e6,bitrateMode:'variable',hardwareAcceleration:'prefer-hardware',latencyMode:'quality',avc:{format:'annexb'}};
+ if(!(await VideoEncoder.isConfigSupported(cfg)).supported){cfg.hardwareAcceleration='no-preference';await log('AVISO: sem codificador de video na placa; codificando do jeito que der')}enc.configure(cfg);
+ const t0=performance.now();for(let f=a;f<b;f++){const t=f/FPS;pal.quadro(t,1/FPS,Math.min(64,sub*vezes(t)));const v=new VideoFrame(cv,{timestamp:(f-a)*1e6/FPS,duration:1e6/FPS});enc.encode(v,{keyFrame:(f-a)%30===0});v.close();while(enc.encodeQueueSize>4)await new Promise(r=>setTimeout(r,2));if(err)throw err;if((f-a)%30===29)await log(`${f-a+1}/${b-a} ${((performance.now()-t0)/(f-a+1)).toFixed(0)} ms/q`)}
+ await enc.flush();await fila;await fim('video ok')}

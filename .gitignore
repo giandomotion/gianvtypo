@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+saida*/
+app-*.js
+node_modules/
+.env

@@ -1,0 +1,10 @@
+"""Musica inteira -> musica/musica.wav limpa (48 kHz, sem silencio nas pontas, sem estouro) e um mapa de energia. uso: python scripts/preparar.py [arquivo]"""
+from peca import *;import numpy as np,soundfile as sf,librosa
+f=sys.argv[1] if len(sys.argv)>1 else next((str(p) for p in sorted((RAIZ/'musica').iterdir()) if p.name!='musica.wav' and p.suffix.lower() in('.wav','.mp3','.m4a','.flac','.ogg','.opus','.aac')),None);assert f,'ponha a musica em musica/ ou passe o caminho'
+subprocess.run(['ffmpeg','-v','error','-y','-i',f,'-vn','-ar','48000','-ac','2','-c:a','pcm_f32le','musica/_f.wav'],check=True);y,_=sf.read('musica/_f.wav');(RAIZ/'musica/_f.wav').unlink()
+m=np.abs(y).max(1);on=np.where(m>1e-4)[0];a,b=on[0],on[-1]+1;y=y[a:b];m=m[a:b];g=min(1,.89/m.max());sf.write('musica/musica.wav',y*g,SR,subtype='PCM_24')   # gravacao em float passa de 0 dB: abaixa antes de virar PCM
+h=int(.02*SR);bl=np.array([m[i:i+h].max() for i in range(0,len(m)-h,h)]);z=np.where(bl<1e-4)[0]*.02;print(f'dur {len(y)/SR:.2f} s | cortou {a/SR:.2f} s do comeco (some nos seus tempos) | ganho {20*np.log10(g):.1f} dB | buracos de silencio (s):',[round(float(x),2) for x in z[:15]] or 'nenhum')
+x=librosa.resample(y.mean(1),orig_sr=SR,target_sr=22050,res_type='soxr_qq');o=librosa.onset.onset_strength(y=x,sr=22050,hop_length=256);T=np.arange(len(o))*256/22050;q=np.arange(60,180,.02);F=np.array([abs((o*np.exp(-2j*np.pi*T*k/60)).sum())*(1 if 70<=k<=160 else .7) for k in q]);bpm=float(q[F.argmax()]);grava(bpm_aprox=round(bpm,2));print('BPM aproximado',round(bpm,2),'(o fino sai do blocos.py)')
+S=np.abs(librosa.stft(x,n_fft=2048,hop_length=1024));fr=librosa.fft_frequencies(sr=22050);d=22050/1024;db=lambda v:20*np.log10(v+1e-9);print('energia a cada 4 s: grave | medio | agudo')
+for s in range(0,int(len(y)/SR)-3,4):
+    w=S[:,int(s*d):int((s+4)*d)];g_,md,ag=[db(w[(fr>=l)&(fr<u)].mean()) for l,u in((30,120),(200,3000),(5000,11000))];print(f'{s//60}:{s%60:02d} {g_:5.0f} {md:5.0f} {ag:5.0f}  '+'#'*max(0,int((g_+10)/2)))

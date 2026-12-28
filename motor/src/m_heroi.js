@@ -1,0 +1,11 @@
+// Modulo opcional: OBJETO HEROI. Carrega um GLB (motor/pub/heroi.glb) separado em pecas com nome e poe num grupo com pose de chao. Sem arquivo, nada quebra: pecas() vem vazio.
+// Preparar o GLB no Blender: origem no ponto de apoio, chao em y=0, comprimento 1, cada material numa malha com nome curto (corpo, sola, vidro...). Objeto herói nunca liso: relevo, costura, desgaste.
+import {THREE,PREPARA,CHAO,E,lim,mix} from './nucleo.js'; import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+const PC={};PREPARA.push(async()=>{if(!(await fetch('heroi.glb')).ok)return;const g=await new GLTFLoader().loadAsync('heroi.glb');g.scene.updateMatrixWorld(true);g.scene.traverse(m=>{if(m.isMesh){const q=m.geometry.clone();q.applyMatrix4(m.matrixWorld);PC[m.name.split('_')[0].split('.')[0]]=q}});PC.info=g.scene.userData.info||{}});
+export const pecas=()=>PC;
+/** heroi({corpo:laca(),vidro:...},{tam}) : grupo com .mats, .miolo (a malha, pra folga()) e .pose({x,y,z,ry,arf,rol}) : y=0 e o chao; arf empina; rol inclina. */
+export function heroi(mats,{tam=6,sombra=true}={}){const g=new THREE.Group(),v=new THREE.Group();g.add(v);for(const k in mats)if(PC[k]){const m=new THREE.Mesh(PC[k],mats[k]);m.castShadow=sombra;v.add(m)}v.scale.setScalar(tam);g.mats=mats;g.miolo=v;g.pose=({x=0,y=0,z=0,ry=0,arf=0,rol=0}={})=>{g.position.set(x,CHAO+y,z);g.rotation.set(arf,ry,rol,'YXZ')};g.pose();return g}
+/** Anda na batida (o salto da Rainha da Finesse): P=[{t (toca o chao EXATAMENTE em t), x, z, ry, alt (altura do passo), dur (tempo no ar), forca}]. passos(obj,P)(t) posiciona e devolve {ar 0..1, bate (1 e decai), i, x, z}. */
+export function passos(obj,P){return t=>{let i=0;while(i<P.length-1&&t>=P[i+1].t)i++;const a=P[i],b=P[i+1],d=t-a.t;let o={x:a.x,z:a.z||0,ry:a.ry||0,y:0,arf:d>=0&&a.t>-1?.16*(1-E.sai(lim(d/.09))):0},ar=0;
+  if(b){const dur=b.dur||Math.min(.40,(b.t-a.t)*.64),k=(t-(b.t-dur))/dur,an=lim(1+(t-(b.t-dur))/.07)*(k<=0?1:1-lim(k/.12));o.arf+=.06*an;if(k>0){const e=E.suave(k);ar=Math.sin(Math.PI*k);o={x:mix(a.x,b.x,e),z:mix(a.z||0,b.z||0,e),ry:mix(a.ry||0,b.ry||0,e),y:(b.alt??1.5)*Math.pow(ar,.85)*(1-.25*k),arf:k<.45?-.4*Math.sin(Math.PI*k/.45*.5):mix(-.3,.16,E.suave((k-.45)/.55))}}}
+  obj.pose(o);return{ar,bate:d>=0?Math.exp(-d*7)*(a.forca??1):0,i,x:o.x,z:o.z}}}
