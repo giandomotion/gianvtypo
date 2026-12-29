@@ -1,7 +1,7 @@
 # Prévia, final e entrega
 
 ## Prévia
-480p, 30 quadros, com som, já revisada (críticos + uma rodada). Junto, uma linha do que mudou e no máximo um ponto em que você quer a opinião da pessoa. Nada de "está aberto para você revisar": o que chega é para assistir. Se ela estiver no celular, mande o MP4 leve no chat.
+480p, 30 quadros, com som, já revisada (críticos + uma rodada). Se a dúvida é acabamento (sombra, matéria), mande em 720p: `ESCALA=0.6667`. Junto, uma linha do que mudou e no máximo um ponto em que você quer a opinião da pessoa. Nada de "está aberto para você revisar": o que chega é para assistir. Se ela estiver no celular, mande o MP4 leve no chat.
 
 Retorno dela vira `motor/BRIEF-correcao.md`: as palavras dela, a causa MEDIDA (no quadro ou na onda), o que fica e o que muda. "Tudo que foi aprovado fica." Guarde o estado aprovado em `motor/antes/` antes de mexer. Mudou o áudio? Pede novo ok no áudio.
 
@@ -11,6 +11,8 @@ python scripts/render.py final        # em segundo plano; abre a janela de progr
 python scripts/critica.py out/<slug>-final.mp4
 ```
 1080x1920, 30 quadros, 24 subquadros, -14 LUFS. Olhe as folhas do ARQUIVO FINAL inteiras: defeito que só existe em 1080p já aconteceu (quadro preto). Confira quadros, duração e som no próprio MP4.
+
+**Palavra em dúvida na letra** (a transcrição da música e a da voz discordam) se pergunta ANTES do final, não durante. Mudou uma palavra depois? `python scripts/emenda.py out/novo.mp4 ini-fim` refaz só aqueles quadros e emenda sem recodificar duas vezes. A nitidez impressa nas bordas tem que ficar perto de 1.
 
 ## Junto com o final, sem esperar pedido
 - **Capa** `python scripts/capa.py <tempo> [recuo]`: quadro forte com a palavra que dá nome à música, artista em letra fina. Tudo dentro do recorte 3:4 (y 240 a 1680): confira em `prep/capa-guia.jpg`.

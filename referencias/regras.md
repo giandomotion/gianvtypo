@@ -20,6 +20,8 @@ Vieram de correções reais, nas palavras de quem aprova (Gian, motion designer 
 ## De onde vem, no que vira
 **Nada surge do nada.** "Tem coisa que tá aparecendo do nada." Fade, `visible` ou escala saindo do zero no meio do quadro lê como erro. Origem válida: horizonte crescendo por 12 quadros ou mais, borda, atrás de algo, levantar ou desdobrar do chão, transformação do que sai. Vale igual para sair: nada morre no lugar.
 
+**Saída vale tanto quanto entrada.** "Sai de uma forma muito ruim." A palavra vai embora por uma ação do mundo dela: a rede fecha e abraça as letras, a porta fecha e espreme a luz que escreve. Nunca apagar, encolher ou escorrer sem causa. A cobertura leva 10 quadros ou mais; em 4 lê como corte.
+
 **Toda passagem é um objeto que vira o outro.** "Precisa mesclar mais umas nas outras." Gota vira ouro; o O de elos vira pneu; o relógio vira lua; o zero vira o O de POSTO; o O de ESPAÇO vira planeta; a pisada troca o mundo. Trocar o mundo num quadro com o herói parado parece corte disfarçado, e foi reprovado.
 
 **Escrever antes de codificar.** Por palavra e por passagem, uma linha: de onde vem, no que vira. Foi o que transformou uma versão com 25 "surge do nada" na versão "ficou ótimo".
@@ -32,6 +34,8 @@ Vieram de correções reais, nas palavras de quem aprova (Gian, motion designer 
 **Salto de escala e de mundo.** Lugar ou situação nova a cada 2 a 4 s; do macro ao enorme. Um plano só e uma escala só perdem gente. Dois mundos com paletas opostas dão respiro e contraste.
 
 **Matéria.** Objeto liso é inacabado ("estão em branco, não tem nada"). Relevo, costura, desgaste, reflexo. Filmagem de banco como cenário é amador; mundo próprio em código.
+
+**Sombra em tudo que é sólido.** "Parece jogo com gráfico baixo, queria mais realista." "Mal renderizado eu falo justamente sobre sombra, ambient occlusion." Letra, porta, móvel, objeto pequeno: cada um projeta sombra, tem contato com o que apoia e escurece nos cantos. Vale para a peça inteira: consertar só a abertura faz o resto parecer pior. Como fazer: `motor.md`, "Luz e sombra".
 
 **Efeito é acento.** Brilho, separação de cor e tremor o tempo todo dão cara de modelo pronto. Efeito com causa, na batida, e some.
 
@@ -53,7 +57,7 @@ Vieram de correções reais, nas palavras de quem aprova (Gian, motion designer 
 7. Tudo isso com os dois lados da costura na MESMA velocidade.
 
 ## Conferir antes de mostrar
-1. Tira de 1 em 1 quadro de toda entrada e passagem (`tira.py`). Tapando o quadro anterior, dá pra saber de onde cada coisa veio?
+1. Tira de 1 em 1 quadro de toda entrada e passagem (`tira.py`). Tapando o quadro anterior, dá pra saber de onde cada coisa veio? E de toda SAÍDA também, com a linha de apoio no quadro: objeto que passa por trás do apoio derruba a leitura.
 2. `critica.py` na prévia: zero salto fora de pancada, zero quadro parado, zero quadro preto.
 3. Uma leitura "a frio" das folhas: que história a pessoa que não conhece a música entende?
 4. A equipe: dois críticos, espectador e aprovador (ver `equipe.md`).

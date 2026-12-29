@@ -1,6 +1,6 @@
 # O motor
 
-`motor/servidor.mjs` junta o código (esbuild), abre o Chrome sem janela na placa de vídeo, desenha com Three.js, acumula subquadros (borrão de movimento de verdade) e codifica direto na placa (WebCodecs). Nada de captura de tela. Numa GTX 1650: 25 a 60 ms por quadro em 480p, 200 a 400 ms em 1080p com 24 subquadros (1 minuto de vídeo final sai em 6 a 10 min).
+`motor/servidor.mjs` junta o código (esbuild), abre o Chrome sem janela na placa de vídeo, desenha com Three.js, acumula subquadros (borrão de movimento de verdade) e codifica direto na placa (WebCodecs). Nada de captura de tela. Numa GTX 1650, com oclusão e luz com sombra em toda cena: cerca de 0,4 s por quadro em 720p (14 subquadros) e 1,0 a 1,2 s em 1080p (30 subquadros); 53 s de vídeo final levaram 30 min. Cena simples é bem mais rápida.
 
 ## Comandos (dentro de `motor/`, salvo indicação)
 | Para | Comando |
@@ -10,7 +10,9 @@
 | medir folga entre letra e objeto | `QA=1` antes do comando (imprime a menor distância em cada quadro) |
 | ver entrada ou passagem | na raiz da peça: `python scripts/tira.py critica/x.jpg 0.0333 14 3.10` |
 | prévia com som | `python scripts/render.py previa previa-v1` |
+| prévia para julgar sombra e acabamento | `ESCALA=0.6667 python scripts/render.py previa previa-v2 14` (720p) |
 | final | `python scripts/render.py final` (só com ordem) |
+| refazer só um trecho do final | `python scripts/emenda.py out/novo.mp4 444-478` (em quadros) |
 
 No PowerShell as variáveis vão assim: `$env:SO='c03'; node servidor.mjs ...`. No Bash (Git Bash) funciona como na tabela.
 
@@ -27,6 +29,7 @@ No PowerShell as variáveis vão assim: `$env:SO='c03'; node servidor.mjs ...`. 
 | `src/x_a.js` ... | auxiliares de cada agente e contratos das costuras | cada agente |
 | `src/nucleo.js`, `kit.js`, `palco.js` | núcleo, kit e acabamento | ninguém durante as cenas |
 | `src/m_estrada.js`, `m_ceu.js`, `m_heroi.js` | módulos opcionais: pista e farol; estrelas e lua; objeto em GLB e o andar na batida | importar se servir |
+| `src/m_sombra.js`, `m_materias.js` | módulos opcionais: sombra, contato e reflexo real; reboco, barro, terra, madeira, assoalho com foto, ferro | importar se servir (sombra: quase sempre) |
 
 `python scripts/cenas.py 3.30 8.44 ...` troca o exemplo pelo esqueleto das cenas da peça. O exemplo fica em `motor/exemplo/`.
 
@@ -43,6 +46,16 @@ export function cria(){const{s,cam,chao}=cena('noite');const V=visor(s,cam);
 **Escolha a câmera antes de tudo.** `mira` serve para um plano de frente curto. Para câmera de verdade use `olha(cam,{p,a,up,rol,fov})` com o percurso em `kf3(t,[[tempo,[x,y,z]],...])`: ela corre rente ao chão, sobe, olha de cima (`up:[0,0,-1]`), dá a volta. `src/x_domino.js` é o exemplo completo: um percurso só, do começo ao fim, dividido em três cenas. Mude o `fov` no caminho (60 perto e rápido, 28 de cima).
 
 Peças do kit que resolvem quase tudo: `letras` (palavra em letras soltas), `palavra` (medida exata, sem esticar acento), `linha` (apoio cantado palavra a palavra), `mira` (câmera alta sem deitar as letras), `mergulha` (entrar num objeto e sair no mesmo objeto da outra cena), `tomba` (levantar e deitar letra pela base), malha instanciada com ângulo por peça (`mundo()` em `x_domino.js`: 2.500 peças caindo a 20 ms por quadro), `injeta` (material com shader próprio), `cacos`, `po`, `faiscas`, `estilhacos`, `lajes` (chão que racha), `espelho.v` (trocar o que aparece só no reflexo), `mola`, `kf`, `seg`, `deriva`, `soco` (pulso do grave).
+
+## Luz e sombra (o que separa "real" de "jogo com gráfico baixo")
+"Mal renderizado" foi a reprovação mais repetida de uma peça, e a causa era falta de sombra, não de resolução. Em toda cena com objeto sólido:
+1. **Uma luz principal que projeta sombra**: `comSombra(new THREE.SpotLight(...))` de `m_sombra.js`, com `castShadow` e `receiveShadow` nos objetos. Luz só ambiente deixa tudo colado no fundo.
+2. **Contato**: `contato(larg, fundura)` embaixo do que está apoiado. Sem ele a letra flutua.
+3. **Oclusão de ambiente**: o palco já faz em toda cena. Ajuste por cena com `s.userData.ao={r:1.1,f:1.6}` (raio no mundo, força). `f:0` desliga: use em trecho visto através de vidro ou de grade fina, onde ela desenha fantasma. Luz forte não escurece.
+4. **Espelho e metal** refletem o lugar: `reflexoReal(s,{pos,fora:[objeto]})` uma vez, no primeiro tick. Reflexo genérico denuncia.
+5. **Matéria de foto** onde a lente chega perto: `python scripts/tabuas.py foto.jpg` e `assoalho()` de `m_materias.js`. A foto é da pessoa (dela, CC0 ou licenciada): a skill não traz nenhuma.
+6. Objeto claro sobre fundo claro: abaixe a luz do fundo antes de subir a da letra.
+Confira com um quadro em escala 1, não na miniatura.
 
 ## Chão
 `chao.u`: `anda` (o mundo corre), `junta` (juntas de placa: sem elas o chão liso parece parado), `luz` (mancha de luz), `onda` (anel na água, x,z,raio,força), `rac` (rachadura 0 a 1). O reflexo é a cena desenhada de novo: conte os triângulos em dobro.
@@ -68,6 +81,10 @@ Peças do kit que resolvem quase tudo: `letras` (palavra em letras soltas), `pal
 | corte "invisível" pula | diferença de objeto na borda (algo ainda em quadro só de um lado). A lista de saltos do `critica.py` acusa o tempo |
 | faixas da estrada parecem paradas | espaçamento igual ao que anda por quadro: aumente o passo (24 a 126 unidades/s) |
 | laço pula no chão | velocidade x duração não é múltiplo do passo das juntas |
+| serrilhado ou relevo em blocos | o palco já desloca a lente em cada subquadro; use 6 ou mais. Relevo próprio: diferença finita com passo filtrado, como em `veste()` de `m_materias.js`, nunca dFdx da altura |
+| textura cintila com a câmera andando | relevo ou brilho finos demais para a distância: menos altura, `roughness` mínima perto de .3 |
+| primeiros quadros de um vídeo mais moles | codificador começa frio. O `render.py` e o `emenda.py` já gravam 40 quadros antes e descartam; se chamar o `servidor.mjs video` à mão, faça igual (início negativo vale) |
+| objeto some depois do reflexo real | visibilidade guardada duas vezes: use `reflexoReal`, que já trata |
 | desenho lento, aviso de CPU no log | Chrome sem placa: driver, ou outro programa usando a GPU |
 | memória estoura | peças demais criadas ao mesmo tempo: menos triângulos, texturas de 1024 |
 

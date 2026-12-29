@@ -50,7 +50,7 @@ item('Python: '+', '.join(mods),not fm,'pip',('falta '+', '.join(fm)+'; o separa
 if '--higgsfield' in A:item('Higgsfield CLI',acha('higgsfield'),['npm','install','-g','@higgsfield/cli'],'pequeno')
 if '--earshot' in A:item('Earshot (som local)',ears(),'earshot','programa 1 GB + modelos de escuta 1,1 GB')
 if '--claude-mem' in A:item('claude-mem (memoria)',(pathlib.Path.home()/'.claude-mem').exists(),['npx','-y','claude-mem','install','--setup','browser','--provider','claude'],'80 MB')
-ag=[f.name for f in sorted((pathlib.Path(__file__).resolve().parent.parent/'agentes').glob('gianvtypo-*.md')) if not (pathlib.Path.home()/'.claude/agents'/f.name).exists()];item('Agentes da equipe (6)',not ag,'agentes')
+ag=[f.name for f in sorted((pathlib.Path(__file__).resolve().parent.parent/'agentes').glob('gianvtypo-*.md')) if not (d:=pathlib.Path.home()/'.claude/agents'/f.name).exists() or d.read_text('utf-8')!=f.read_text('utf-8')];item('Agentes da equipe (6)',not ag,'agentes')
 g=cuda();print('placa NVIDIA:',g or 'nao achei (a separacao de voz roda na CPU, mais lenta)')
 if falta and not FAZ:print('\nPra instalar: python',pathlib.Path(__file__).name,'--instalar',*sorted(A));sys.exit(1)
 ruim=[]

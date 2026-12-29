@@ -24,6 +24,34 @@ python ~/.claude/skills/gianvtypo/scripts/instalar.py --instalar
 
 Abra uma sessão nova depois: os agentes da equipe só aparecem no começo da sessão.
 
+## Atualizar
+
+Já tem a skill? Cole no Claude Code:
+
+```
+Atualiza a skill gianvtypo: roda git pull em ~/.claude/skills/gianvtypo e depois scripts/instalar.py --instalar
+```
+
+Ou à mão:
+
+```
+git -C ~/.claude/skills/gianvtypo pull
+python ~/.claude/skills/gianvtypo/scripts/instalar.py --instalar
+```
+
+O segundo comando atualiza os agentes da equipe. Peça que você já começou não muda: cada uma tem a própria cópia do motor.
+
+### Novidades
+
+**29/12/2026, imagem mais real**
+- Oclusão de ambiente e anti-serrilhado em toda cena, sem configurar nada.
+- `m_sombra.js`: luz com sombra macia, sombra de contato e reflexo real do lugar nos espelhos.
+- `m_materias.js`: reboco, barro, terra, madeira, ferro e assoalho feito com foto de tábua sua (`scripts/tabuas.py`).
+- Abertura do vídeo com nitidez cheia (o codificador começava mole).
+- `scripts/emenda.py`: troca só um trecho do final sem renderizar tudo de novo.
+- Prévia em 720p com `ESCALA=0.6667`; efeitos com lado, duração e entrada na mix.
+- Regras novas para sombra e para a saída das palavras, nos agentes e nas referências.
+
 ## Usar
 
 ```

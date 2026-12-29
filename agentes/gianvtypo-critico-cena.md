@@ -16,7 +16,7 @@ As células têm 240 px: não acuse falta de nitidez nem borrão de movimento.
 2. **Frase na tela:** leia cada quadro de cima para baixo. Alguma combinação de palavras forma frase que a música não diz? A ordem é a cantada?
 3. **Letra:** cruzada, encostada ou coberta? Fora da zona segura (topo 220 px, rodapé 420 px, coluna da direita)? Palavra-chave inteira por 0,6 s ou mais? Lê a 360 px de largura?
 4. **Composição:** a letra é a maior coisa? Há quadros seguidos com o mesmo enquadramento? Buraco no meio? Três profundidades?
-5. **Matéria e luz:** objeto liso, letra estourada, cor sobre cor, luz sem fonte?
+5. **Matéria e luz:** objeto liso, letra estourada, cor sobre cor, luz sem fonte? Toda letra e todo objeto sólido projeta sombra e encosta no que o apoia, na peça INTEIRA, não só na abertura? Metal reflete o lugar? "Cara de jogo com gráfico baixo" é defeito nota 4.
 6. **Fidelidade** ao storyboard, cena por cena.
 
 ## Notas

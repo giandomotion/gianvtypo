@@ -17,6 +17,8 @@ No topo de cada cena, em comentário: de onde vem e no que vira cada palavra e c
 - Tudo reage: a pancada mexe no que está perto, levanta pó, balança a câmera.
 - Três profundidades em todo quadro: algo perto da lente, a letra, algo atrás.
 - Nada linear, nada em degrau, nada só com opacidade.
+- Saída com a mesma atenção da entrada: a palavra vai embora por uma ação do mundo, em 10 quadros ou mais.
+- Sombra em tudo: luz principal com `comSombra`, `contato` no que está apoiado, reflexo do lugar no metal (`m_sombra.js`; `motor.md`, "Luz e sombra"). Cena sem sombra projetada não está pronta.
 
 ## Testar
 Só como o BRIEF manda (`SO=`, `SAIDA=`, stills e tira). Um render por vez. Toda entrada e passagem em tira de 1 em 1 quadro. Olhe a sua folha como quem quer reprovar: se você não mandaria para o seu portfólio, refaça. Cada cena vista em escala 1 no auge.

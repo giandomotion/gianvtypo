@@ -13,6 +13,7 @@ Antes de propor a ideia, risque daqui. Repetir passagem ou truque técnico pode;
 | A Meu Favor (dez/26) | pingente de dois lados | corrente cubana, balança, ouro líquido, relógio de corrente, pedra com veio aceso, perfume, palmeira |
 | Rainha da Finesse (dez/26) | salto alto que anda sozinho | sombra com chifres, dois mundos inocente e demônia, coroa de estilhaços, furacão de letras, etiqueta de preço, balões de comentário, fumaça que escreve, torre de blocos, reflexo que é o outro |
 | 04AM (dez/26) | carro sozinho de madrugada, letra no farol | posto, serra, retrovisor, fila de lanternas, pista de voo, planeta, lua, constelação, encruzilhada de placas, looping, relógio 03:59 |
+| Dengo (dez/26) | globo de espelhos que larga a festa e vira luz de casa | espelho lascado com legenda, letra cavada em espelho, letra de estilhaços, rede que abraça a palavra, luz da porta que escreve, arame que faz sombra de frase, pegadas |
 
 Também não propor: disco girando ou agulha de vitrola (parente da Noite Perfeita), carta de baralho e moeda (parentes do pingente), tabuleiro de xadrez numa escala só, "avanço de DJ" com contador e >>> (testado, "não achei muito legal").
 

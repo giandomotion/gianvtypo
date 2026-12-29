@@ -119,4 +119,5 @@ Regra que a pessoa deu PARA as tipografias dela vence esta tabela.
 
 - `agentes/`: a equipe. `motor/`: motor modelo com um exemplo de três cenas (dominó), que é a régua de câmera, matéria e passagem. Ver com `node servidor.mjs stills 0.1,1.2,4.2,6.4,8.4,10 0.45 6`.
 - `scripts/`, `modelos/` (plano, brief, brief de correção, pedidos do storyboard e dos sons): `nova.py` copia tudo para a peça, então cada peça é independente e a skill não muda quando você mexe nela.
+- Imagem com "cara de jogo" ou "mal renderizada"? É sombra: `referencias/motor.md`, "Luz e sombra". Trocar um trecho do final: `scripts/emenda.py`.
 - Melhorou algo que serve para todas? Leve de volta para a skill e rode `python scripts/autoteste.py`.

@@ -2,7 +2,7 @@
 
 (2 a 4 frases: o mundo, o herói, a regra da luz e a ideia do laço. Tem que parecer UM plano-sequência.)
 
-Você escreve `motor/src/cNN.js` das SUAS cenas e as `pNN.js` de que é dono. Leia inteiros antes: `referencias/olho.md` da skill (o que é reprovado na hora), `src/nucleo.js` (cena, chao, letras, linha, materiais, curvas, faiscas, velocidade, tremor), `src/kit.js` (mira, visor, palavra, injeta, mergulha, tomba, cacos, po, folga), `src/palco.js` (só o começo e a função `pancada`), `src/tempo.js`, e `src/c01.js`, a RÉGUA DE NÍVEL: renderize dois instantes dela e olhe antes de começar. Módulos prontos, se servirem: `m_estrada.js`, `m_ceu.js`, `m_heroi.js`.
+Você escreve `motor/src/cNN.js` das SUAS cenas e as `pNN.js` de que é dono. Leia inteiros antes: `referencias/olho.md` da skill (o que é reprovado na hora), `src/nucleo.js` (cena, chao, letras, linha, materiais, curvas, faiscas, velocidade, tremor), `src/kit.js` (mira, visor, palavra, injeta, mergulha, tomba, cacos, po, folga), `src/palco.js` (só o começo e a função `pancada`), `src/tempo.js`, e `src/c01.js`, a RÉGUA DE NÍVEL: renderize dois instantes dela e olhe antes de começar. Módulos prontos, se servirem: `m_sombra.js` (quase sempre), `m_materias.js`, `m_estrada.js`, `m_ceu.js`, `m_heroi.js`.
 Veja também `../storyboard/storyboard.jpg`: a animação tem que parecer esse quadro, ou melhor, no auge.
 
 ## Régua (quem aprova é motion designer sênior, perfeccionista)
@@ -14,12 +14,13 @@ Veja também `../storyboard/storyboard.jpg`: a animação tem que parecer esse q
 - Leitura de cima pra baixo na ordem cantada.
 - Cada cena usa uma ENTRADA de letra diferente das outras suas. Efeito sempre com causa (luz, vento, peso, pancada).
 - Nada liso ou "em branco": textura, desgaste, relevo, reflexo. Letra clara nunca estourada: sobra volume na face.
+- Tudo que é sólido tem sombra projetada, sombra de contato e canto escuro: luz principal com `comSombra`, `contato()` (`m_sombra.js`). Oclusão já vem do palco. Sem isso lê como "jogo com gráfico baixo".
 - Paleta: ... Fora: ...
 - Proibido: gente ou silhueta; marca ou logo; selo com borda; faixa de luz varrendo a tela; travessão; texto fora da tabela; palavrão por extenso (use f***).
 
 ## Movimento e passagens (regras duras)
 1. NADA NASCE DENTRO DO QUADRO por opacidade, `visible` ou escala vindo do zero. Origem válida: (a) vem do horizonte e cresce por 12 quadros ou mais; (b) entra pela borda; (c) sai de trás de algo que já estava lá; (d) levanta do chão, desdobra, gira ou se monta de peças que já estavam em cena; (e) é a transformação do que está saindo. Luz pode acender só em objeto que já se via apagado. Exceção: as linhas finas de `linha()`, que são a voz do sistema.
-2. NADA MORRE NO LUGAR: sai pela borda, passa pela câmera, vai pro horizonte, cai, ou vira a próxima coisa.
+2. NADA MORRE NO LUGAR, e a saída tem causa e 10 quadros ou mais: sai pela borda, passa pela câmera, vai pro horizonte, cai, ou vira a próxima coisa.
 3. PALAVRA PASSA A VEZ: a que sai causa ou vira a que entra.
 4. TODA PASSAGEM É UM OBJETO QUE VIRA O OUTRO, no mesmo lugar, tamanho e velocidade nas duas cenas. Corte invisível: a mesma imagem nas duas, `dur:.002` com `t` meio quadro depois do quadro cheio. Quando a forma muda, `funde` com x,y > x2,y2 e za.
 5. CÂMERA com percurso em curva e velocidade que muda (`kf`, nada linear), nunca mais de 1,2 s no mesmo enquadramento, e um ponto de vista diferente em cada cena (de cima, rente ao chão, por dentro, girando). Câmera de frente em toda cena = peça reprovada. Nenhum salto entre quadros.

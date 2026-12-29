@@ -19,7 +19,7 @@ elif modo=='higgsfield':
     HF=shutil.which('higgsfield');assert HF,'Falta o CLI: python instalar.py --higgsfield --instalar, e depois a pessoa roda: higgsfield auth login';MOD=Q.get('modelo','nano_banana_3');L=threading.Lock();J=S/'jobs.json'
     def cmd(k,v):
         c=[HF,'generate',v,MOD,'--prompt',pede(k),'--aspect_ratio','9:16','--resolution',Q.get('resolucao','2k')]
-        for r in Q.get('referencias',[]):c+=['--image',str(S/r)]
+        for r in Q.get('refs',{}).get(k,Q.get('referencias',[])):c+=['--image',str(S/r)]
         return c
     n=[x for x in a if x!='--custo'] or list(Q['quadros'])
     if '--custo' in a:r=subprocess.run(cmd(n[0],'cost'),capture_output=True,text=True,encoding='utf-8');print(f'{len(n)} quadros, cada um:',(r.stdout+r.stderr).strip()[:300]);sys.exit()

@@ -15,7 +15,9 @@ def whisper(wav,out,k):
 def pega(nome):
     f=RAIZ/f'refs/{nome}.json'
     if not f.exists():
-        k=chave('ELEVENLABS_API_KEY');L=(scribe if k else whisper)(f'saida/{nome}.wav',f,k);f.write_text(json.dumps([{**x,'w':mask(x['w'])} for x in L],ensure_ascii=False,indent=0),'utf-8')
+        k=chave('ELEVENLABS_API_KEY')
+        if not k and CFG.get('sons')=='elevenlabs':sys.exit('A pessoa escolheu ElevenLabs e a chave nao foi achada: ache o .env e grave o caminho em "env" no config.json. Nao trocar pelo Whisper calado.')
+        L=(scribe if k else whisper)(f'saida/{nome}.wav',f,k);f.write_text(json.dumps([{**x,'w':mask(x['w'])} for x in L],ensure_ascii=False,indent=0),'utf-8')
     return json.loads(f.read_text('utf-8'))
 M,V=pega('musica'),pega('voz');v=le('saida/voz.wav').mean(1);h=SR//100;e=20*np.log10(np.sqrt(np.convolve(v**2,np.ones(2*h)/(2*h),'same')[::h])+1e-9)
 sub=np.array([e[k:k+4].mean()-e[max(0,k-9):max(1,k-3)].mean() for k in range(len(e))]);sub[e<np.percentile(e,95)-30]=0;pk,_=ss.find_peaks(sub,height=7,distance=12);sobe=[round(float(k)/100,2) for k in pk]   # ataques: a voz sobe 7 dB ou mais em 50 ms

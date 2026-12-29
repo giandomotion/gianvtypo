@@ -6,9 +6,9 @@ _l=lambda p:json.loads(p.read_text('utf-8')) if p.exists() else {}
 C=_l(RAIZ/'peca.json');CFG=_l(CASA/'config.json');SR=48000
 def grava(**k):C.update(k);(RAIZ/'peca.json').write_text(json.dumps(C,ensure_ascii=False,indent=1),'utf-8')
 def chave(nome):
-    """variavel de ambiente ou linha NOME=... de um .env (na peca, nas pastas acima ou em ~/.gianvtypo). Nunca imprime."""
+    """variavel de ambiente ou linha NOME=... de um .env (na peca, nas pastas acima, em ~/.gianvtypo ou no caminho "env" do config.json). Nunca imprime."""
     if os.environ.get(nome):return os.environ[nome]
-    for p in[RAIZ,*RAIZ.parents,CASA]:
+    for p in[RAIZ,*RAIZ.parents,CASA,*([pathlib.Path(CFG["env"]).expanduser().parent] if CFG.get("env") else [])]:
         try:m=re.search(rf'^\s*(?:export\s+)?{nome}\s*=\s*["\']?([^"\'\s]+)',(p/'.env').read_text('utf-8'),re.M)
         except OSError:continue
         if m:return m.group(1)
