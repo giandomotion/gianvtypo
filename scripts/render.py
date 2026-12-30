@@ -13,8 +13,9 @@ tot=round(fim*30)-round(ini*30);S='saida-final' if fi else 'saida-m';LOG.write_t
 def diz(s):
     print(s)
     with LOG.open('a',encoding='utf-8') as f:f.write(s+'\n')
-if sys.platform=='win32' and tot>60 and not os.environ.get('SEM_JANELA'):subprocess.Popen(['powershell','-NoProfile','-WindowStyle','Hidden','-ExecutionPolicy','Bypass','-File',str(RAIZ/'scripts/janela.ps1'),'-Log',str(LOG),'-Total',str(tot+PRE),'-Pasta',str(RAIZ/('out' if fi else 'saida')),'-Titulo',f"{C['titulo']}, {'final 1080p' if fi else modo}"],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,close_fds=True)   # solta: a janela aberta nao pode segurar quem espera a saida
 PRE=40   # o codificador leva uns 18 quadros pra chegar na nitidez cheia (a abertura saia 20% mais mole): grava 40 a mais antes e descarta
+JAN=['powershell','-NoProfile','-WindowStyle','Hidden','-ExecutionPolicy','Bypass','-File',str(RAIZ/'scripts/janela.ps1'),'-Log',str(LOG),'-Total',str(tot+PRE),'-Pasta',str(RAIZ/('out' if fi else 'saida')),'-Titulo',f"{C['titulo']}, {'final 1080p' if fi else modo}"]   # montada sempre: assim o autoteste (que roda sem janela) pega erro aqui
+if sys.platform=='win32' and tot>60 and not os.environ.get('SEM_JANELA'):subprocess.Popen(JAN,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,close_fds=True)   # solta: a janela aberta nao pode segurar quem espera a saida
 p=subprocess.Popen(['node','servidor.mjs','video',str(ini-PRE/30),f'{fim+.0001:.5f}','1' if fi else os.environ.get('ESCALA','0.445'),sub,nome],cwd='motor',env={**os.environ,'SAIDA':S,'LIM':'9000' if fi else '4000'},stdout=subprocess.PIPE,text=True,encoding='utf-8')
 for l in p.stdout:diz(l.rstrip())
 if p.wait():diz('FALHOU');sys.exit(1)
